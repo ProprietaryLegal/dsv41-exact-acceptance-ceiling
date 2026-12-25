@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash exact speculative acceptance ceiling: DGX Spark / GB10 target and x86 RTX 3090 drafter
 
+> **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
+
 Measure the temperature-one acceptance headroom of a greedy speculative drafter using the target's own probabilities on captured committed trajectories. This repository contains the method and aggregate results only. Captures, prompts, tokens, reference dumps, and weights are not included.
 
 **Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-exact-acceptance-ceiling) · **DGX sPLIce:** [GitHub](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) · **Collection:** [All entries](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-2x-dgx-spark-x86-offload-6adab604a517b426ded3916e)
