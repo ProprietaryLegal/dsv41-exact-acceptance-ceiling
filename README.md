@@ -12,22 +12,18 @@ Measure the temperature-one acceptance headroom of a greedy speculative drafter 
 
 <!-- pli:blurb:end -->
 
-<!-- pli:update:2026-10-27:start -->
-
-**Update 2026-10-27:** the full DSV41 source is now public — [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) (every component; `production`, `main` and per-experiment `lane/*` branches), with focused repos for the [measurement harness](https://github.com/ProprietaryLegal/dsv41-window-harness) and [sampled drafting](https://github.com/ProprietaryLegal/dsv41-sampled-drafting). Status and lessons: [2026-10-27 post](https://github.com/ProprietaryLegal/pli-labs/blob/main/research/dgx-spark-offload/2026-10-27-status-and-code.md).
-
-<!-- pli:update:2026-10-27:end -->
-
+The [October 27 source archive](https://github.com/ProprietaryLegal/dsv41-offload) includes the production snapshot and experiment branches.
+See the [measurement harness](https://github.com/ProprietaryLegal/dsv41-window-harness), [sampled drafting](https://github.com/ProprietaryLegal/dsv41-sampled-drafting) and [October 27 project report](https://github.com/ProprietaryLegal/pli-labs/blob/main/research/dgx-spark-offload/2026-10-27-status-and-code.md).
 
 ## Status
 
-2026-10-23 — research-only: target-logprob replay and aggregate scoring are complete; drafter adaptation and a resulting serving speedup are unqualified.
+The October 23, 2026 analysis measured how much room the drafter had to improve. Neither self-distillation pilot met the acceptance criteria. Training stopped on October 27 without a deployed adapter or a demonstrated serving gain.
 
 The word “exact” refers to probabilities returned by the served target on the recorded prefixes. The reported ceiling is a finite-sample estimate for an oracle target-greedy drafter, not a population guarantee or a measured throughput gain.
 
 ## What it is
 
-The deployed drafter proposes greedy tokens. At `T = 1`, verification accepts a proposed token `d` with probability `p_target(d | prefix)`. A target-greedy oracle proposes `argmax p_target`, whose acceptance probability at that position is `max p_target`.
+The drafter in the captures proposed greedy tokens. At `T = 1`, verification accepts a proposed token `d` with probability `p_target(d | prefix)`. A target-greedy oracle proposes `argmax p_target`, whose acceptance probability at that position is `max p_target`.
 
 For each captured request, `d1/exact_ceiling.py build` reconstructs its contiguous committed token sequence and creates a completion request with `prompt_logprobs: 20`. Replay it against the same served target, tokenizer, and sampling contract. One prefill per sequence returns next-token logprobs on the committed prefixes, including the observed token's logprob.
 
@@ -162,13 +158,13 @@ Inspect request completeness, capture plumbing errors, returned logprob alignmen
 
 ## Rollback
 
-Stop the offline analysis and retain or remove your own generated files according to your data policy. No engine configuration changes are required. A future trained drafter would need separate fidelity, identity, acceptance, latency, and rollback qualification.
+Stop the offline analysis and retain or remove your own generated files according to your data policy. No engine configuration changes are required.
 
 ## Limits and known issues
 
-Only a small request sample is represented. Context and workload are confounded with request identity. Finite-sample uncertainty remains even with exact target probabilities. The exact aggregate contains no bootstrap interval or KL coverage count. Tail-bucket KL can understate full-distribution KL. Unreturned draft probabilities make deployed acceptance a lower bound.
+Only a small request sample is represented. Context and workload are confounded with request identity. Finite-sample uncertainty remains even with exact target probabilities. The exact aggregate contains no bootstrap interval or KL coverage count. Tail-bucket KL can understate full-distribution KL. Missing draft probabilities make the estimate for the captured drafter a lower bound.
 
-The scripts retain fixed default data paths; use the explicit wrapper above. No captures, reference generator, unit-test suite, weights, or trained adapter are included. Self-distillation data/training work is in progress; it has no qualified acceptance or throughput result.
+The scripts retain fixed default data paths; use the explicit wrapper above. No captures, reference generator, unit-test suite, weights, or trained adapter are included.
 
 ## Repository layout
 
